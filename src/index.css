@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f5f2ec;
+    color: #222831;
+  }
+
+  html.dark body {
+    background-color: #181c23;
+    color: #dfd0b8;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.studio-artboard {
+  background-color: #efeae0;
+  background-image: radial-gradient(rgba(34, 40, 49, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+html.dark .studio-artboard {
+  background-color: #161a21;
+  background-image: radial-gradient(rgba(223, 208, 184, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.svg-stage svg [data-editable] {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.svg-stage svg [data-editable]:hover {
+  opacity: 0.78;
+}
+
+.svg-stage[data-highlight-layer] svg g[data-layer-id] {
+  transition: opacity 160ms ease;
+  opacity: 0.24;
+}
+
+.svg-stage[data-highlight-layer="bg-canvas"] svg g[data-layer-id="bg-canvas"],
+.svg-stage[data-highlight-layer="backdrop-blur"] svg g[data-layer-id="backdrop-blur"],
+.svg-stage[data-highlight-layer="brand-header"] svg g[data-layer-id="brand-header"],
+.svg-stage[data-highlight-layer="product-subject"] svg g[data-layer-id="product-subject"],
+.svg-stage[data-highlight-layer="object-overlay"] svg g[data-layer-id="object-overlay"],
+.svg-stage[data-highlight-layer="headline-group"] svg g[data-layer-id="headline-group"],
+.svg-stage[data-highlight-layer="accent-badges"] svg g[data-layer-id="accent-badges"],
+.svg-stage[data-highlight-layer="footer-bar"] svg g[data-layer-id="footer-bar"] {
+  opacity: 1;
+}
+

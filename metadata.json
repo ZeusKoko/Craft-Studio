@@ -1,0 +1,8 @@
+{
+  "name": "GridCraft Studio",
+  "description": "Campaign banner and social post maker generating consistent 3 to 6 post grids with editable SVG layers, 4-color brand palettes, brand document import, and product PNG compositing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
